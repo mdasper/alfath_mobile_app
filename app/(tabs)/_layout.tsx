@@ -1,0 +1,4 @@
+import {Tabs} from 'expo-router';
+import {BookOpen,CalendarDays,Home,User,Video} from 'lucide-react-native';
+import {C} from '@/src/theme';
+export default function TabsLayout(){return(<Tabs screenOptions={{headerShown:false,tabBarActiveTintColor:C.emerald,tabBarInactiveTintColor:'#94a39d',tabBarStyle:{height:72,paddingTop:8,paddingBottom:12,borderTopColor:C.line}}}><Tabs.Screen name="home" options={{title:'Home',tabBarIcon:({color,size})=><Home color={color} size={size}/>}}/><Tabs.Screen name="courses" options={{title:'Courses',tabBarIcon:({color,size})=><BookOpen color={color} size={size}/>}}/><Tabs.Screen name="live" options={{title:'Live',tabBarIcon:({color,size})=><Video color={color} size={size}/>}}/><Tabs.Screen name="schedule" options={{title:'Schedule',tabBarIcon:({color,size})=><CalendarDays color={color} size={size}/>}}/><Tabs.Screen name="profile" options={{title:'Profile',tabBarIcon:({color,size})=><User color={color} size={size}/>}}/></Tabs>)}

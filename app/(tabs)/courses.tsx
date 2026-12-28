@@ -1,0 +1,5 @@
+import {Pressable,StyleSheet,Text,View} from 'react-native';
+import {router} from 'expo-router';
+import {Bar,Card,Header,Screen} from '@/src/ui';import {courses} from '@/src/data';import {C} from '@/src/theme';
+export default function Courses(){return(<Screen><Header title="My Courses" sub="Your one-to-one subjects"/>{courses.map(c=>(<Pressable key={c.id} onPress={()=>router.push(`/course/${c.id}`)}><Card><View style={[s.dot,{backgroundColor:c.color}]}/><Text style={s.subject}>{c.subject}</Text><Text style={s.sub}>{c.teacher} · {c.lessons}</Text><Text style={s.next}>Next: {c.next}</Text><Bar value={c.progress} color={c.color}/><Text style={s.pct}>{c.progress}% completed</Text></Card></Pressable>))}</Screen>)}
+const s=StyleSheet.create({dot:{width:14,height:14,borderRadius:7,marginBottom:10},subject:{fontSize:21,fontWeight:'900',color:C.ink},sub:{color:C.muted,marginTop:4},next:{color:C.emerald,fontWeight:'700',marginVertical:12},pct:{color:C.muted,marginTop:8}});

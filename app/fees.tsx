@@ -1,0 +1,4 @@
+import {StyleSheet,Text} from 'react-native';
+import {Btn,Card,Chip,Header,Screen} from '@/src/ui';import {C} from '@/src/theme';
+export default function Fees(){return(<Screen><Header title="Fees" sub="Sample fee details" back/><Card style={s.hero}><Chip label="DECEMBER"/><Text style={s.amount}>₹4,500</Text><Text style={s.heroSub}>Monthly tuition fee · Due 10 Dec</Text></Card><Card><Text style={s.h}>November</Text><Text style={s.paid}>Paid · Receipt available</Text></Card><Card><Text style={s.h}>October</Text><Text style={s.paid}>Paid · Receipt available</Text></Card><Btn label="Pay Fees" gold/></Screen>)}
+const s=StyleSheet.create({hero:{backgroundColor:C.deep,gap:10},amount:{color:C.white,fontSize:40,fontWeight:'900'},heroSub:{color:'#d1fae5'},h:{fontWeight:'900',color:C.ink},paid:{color:C.emerald,marginTop:5,fontWeight:'700'}});

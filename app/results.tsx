@@ -1,0 +1,4 @@
+import {StyleSheet,Text,View} from 'react-native';
+import {Bar,Card,Header,Screen} from '@/src/ui';import {results} from '@/src/data';import {C} from '@/src/theme';
+export default function Results(){return(<Screen><Header title="Results" sub="Latest monthly test" back/><Card style={s.hero}><Text style={s.score}>86%</Text><Text style={s.heroSub}>Overall score · Great progress</Text></Card>{results.map(([subj,v])=>(<Card key={String(subj)}><View style={s.row}><Text style={s.h}>{subj}</Text><Text style={s.pct}>{v}%</Text></View><Bar value={Number(v)}/></Card>))}</Screen>)}
+const s=StyleSheet.create({hero:{backgroundColor:C.deep,alignItems:'center'},score:{color:C.gold,fontSize:48,fontWeight:'900'},heroSub:{color:'#d1fae5'},row:{flexDirection:'row',justifyContent:'space-between',marginBottom:10},h:{fontWeight:'800',color:C.ink},pct:{fontWeight:'900',color:C.emerald}});

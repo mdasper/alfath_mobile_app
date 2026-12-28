@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Alfath Online Academy",
+    "slug": "alfath-mobile-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "alfath",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#064e3b"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.alfath.onlineacademy"
+    },
+    "android": {
+      "package": "com.alfath.onlineacademy",
+      "adaptiveIcon": {
+        "backgroundColor": "#064e3b"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

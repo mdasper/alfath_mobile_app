@@ -1,0 +1,4 @@
+import {StyleSheet,Text,View} from 'react-native';
+import {Card,Header,Screen} from '@/src/ui';import {schedule} from '@/src/data';import {C} from '@/src/theme';
+export default function Schedule(){return(<Screen><Header title="Schedule" sub="This week's classes"/>{schedule.map(([d,subj,tm])=>(<Card key={d+subj}><View style={s.row}><View style={s.day}><Text style={s.dayText}>{d}</Text></View><View><Text style={s.subject}>{subj}</Text><Text style={s.time}>{tm}</Text></View></View></Card>))}</Screen>)}
+const s=StyleSheet.create({row:{flexDirection:'row',gap:14,alignItems:'center'},day:{width:54,height:54,borderRadius:16,backgroundColor:C.mint,alignItems:'center',justifyContent:'center'},dayText:{fontWeight:'900',color:C.emerald},subject:{fontWeight:'900',color:C.ink,fontSize:17},time:{color:C.muted,marginTop:3}});

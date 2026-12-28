@@ -1,0 +1,5 @@
+import {StyleSheet,Text,View} from 'react-native';
+import {Mic,MicOff,Video} from 'lucide-react-native';
+import {Btn,Card,Header,Screen} from '@/src/ui';import {C} from '@/src/theme';
+export default function Live(){return(<Screen><Header title="Live Class" sub="Mathematics · Algebra"/><View style={s.stage}><Video size={54} color={C.gold}/><Text style={s.stageText}>Class starts at 5:00 PM</Text><Text style={s.stageSub}>Ms. Farhana will join shortly</Text></View><Card><Text style={s.h}>Before you join</Text><Text style={s.sub}>Keep your notebook ready. Camera and microphone can be controlled in class.</Text></Card><Btn label="Join Class" gold/><View style={s.row}><Mic color={C.emerald}/><MicOff color={C.muted}/></View></Screen>)}
+const s=StyleSheet.create({stage:{backgroundColor:C.deep,borderRadius:26,padding:34,alignItems:'center',gap:10},stageText:{color:C.white,fontSize:22,fontWeight:'900'},stageSub:{color:'#d1fae5'},h:{fontWeight:'900',color:C.ink,fontSize:18},sub:{color:C.muted,marginTop:6,lineHeight:21},row:{flexDirection:'row',justifyContent:'center',gap:24}});
