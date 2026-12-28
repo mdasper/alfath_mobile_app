@@ -11,7 +11,7 @@ export default function Layout() {
           animation: 'slide_from_right',
           animationDuration: 320,
           gestureEnabled: true,
-          contentStyle: { backgroundColor: '#f7faf8' },
+          contentStyle: { backgroundColor: '#FFF9EF' },
         }}
       />
     </>

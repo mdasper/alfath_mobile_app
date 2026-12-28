@@ -65,7 +65,7 @@ export const Chip = ({ label }: { label: string }) => (
 );
 
 const s = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#f7faf8' },
+  screen: { flex: 1, backgroundColor: '#FFF9EF' },
   content: { padding: 20, paddingTop: 56, paddingBottom: 110, gap: 16 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   back: { width: 42, height: 42, borderRadius: 21, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center', ...shadow },
@@ -75,5 +75,5 @@ const s = StyleSheet.create({
   btn: { backgroundColor: C.emerald, borderRadius: 16, paddingVertical: 16, alignItems: 'center' },
   btnText: { color: C.white, fontWeight: '800', fontSize: 16 },
   chip: { alignSelf: 'flex-start', backgroundColor: C.goldSoft, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
-  chipText: { color: '#92400e', fontWeight: '700', fontSize: 12 },
+  chipText: { color: '#7A4E0E', fontWeight: '700', fontSize: 12 },
 });

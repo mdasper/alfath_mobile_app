@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { CheckCircle2, Clock3 } from 'lucide-react-native';
+import { IconTile } from '@/src/icons';
 import { Btn, Card, Header, Screen, SuccessCheck } from '@/src/ui';
 import { assignments } from '@/src/data';
 import { C } from '@/src/theme';
@@ -22,7 +22,7 @@ export default function Assignments() {
               </View>
             ) : (
               <>
-                {isDone ? <CheckCircle2 color={C.emerald} /> : <Clock3 color={C.gold} />}
+                <IconTile name={isDone ? 'checked' : 'assignments'} size={48} dark={isDone} />
                 <Text style={s.h}>{title}</Text>
                 <Text style={s.sub}>{subj} · {due}</Text>
                 {!isDone ? (

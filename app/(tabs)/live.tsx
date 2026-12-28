@@ -17,7 +17,7 @@ export default function Live() {
           <>
             <SuccessCheck size={72} />
             <Text style={s.stageText}>You joined the class</Text>
-            <Text style={s.stageSub}>Ms. Farhana is teaching Algebra · Chapter 4</Text>
+            <Text style={s.stageSub}>Your tutor is teaching Maths · Algebra · Chapter 4 (sample class)</Text>
             <View style={s.liveRow}>
               <PulseDot />
               <Text style={s.liveText}>LIVE now</Text>
@@ -30,7 +30,7 @@ export default function Live() {
             </View>
             <Video size={54} color={C.gold} />
             <Text style={s.stageText}>Class starts at 5:00 PM</Text>
-            <Text style={s.stageSub}>Ms. Farhana will join shortly</Text>
+            <Text style={s.stageSub}>Your tutor will join shortly</Text>
           </>
         )}
       </View>
@@ -55,9 +55,9 @@ const s = StyleSheet.create({
   stage: { backgroundColor: C.deep, borderRadius: 26, padding: 34, alignItems: 'center', gap: 10, overflow: 'hidden' },
   pulseWrap: { alignSelf: 'flex-end' },
   stageText: { color: C.white, fontSize: 22, fontWeight: '900', textAlign: 'center' },
-  stageSub: { color: '#d1fae5', textAlign: 'center' },
+  stageSub: { color: '#F7E8CC', textAlign: 'center' },
   liveRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  liveText: { color: '#86efac', fontWeight: '900', letterSpacing: 1 },
+  liveText: { color: '#F2C063', fontWeight: '900', letterSpacing: 1 },
   h: { fontWeight: '900', color: C.ink, fontSize: 18 },
   sub: { color: C.muted, marginTop: 6, lineHeight: 21 },
   controls: { flexDirection: 'row', justifyContent: 'center', gap: 20 },

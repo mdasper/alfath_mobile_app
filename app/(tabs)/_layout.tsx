@@ -1,18 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
 import { Tabs } from 'expo-router';
-import { BookOpen, CalendarDays, Home, User, Video } from 'lucide-react-native';
+import { DuoIcon, type IconName } from '@/src/icons';
 import { C, shadow } from '@/src/theme';
 
 const TABS = [
-  { name: 'home', title: 'Home', Icon: Home },
-  { name: 'courses', title: 'Courses', Icon: BookOpen },
-  { name: 'live', title: 'Live', Icon: Video },
-  { name: 'schedule', title: 'Schedule', Icon: CalendarDays },
-  { name: 'profile', title: 'Profile', Icon: User },
+  { name: 'home', title: 'Home', icon: 'home' },
+  { name: 'courses', title: 'Courses', icon: 'courses' },
+  { name: 'live', title: 'Live', icon: 'live' },
+  { name: 'schedule', title: 'Schedule', icon: 'schedule' },
+  { name: 'profile', title: 'Profile', icon: 'profile' },
 ] as const;
 
-function TabItem({ focused, title, Icon, onPress }: { focused: boolean; title: string; Icon: typeof Home; onPress: () => void }) {
+function TabItem({ focused, title, icon, onPress }: { focused: boolean; title: string; icon: IconName; onPress: () => void }) {
   const v = useRef(new Animated.Value(focused ? 1 : 0)).current;
   useEffect(() => {
     Animated.spring(v, { toValue: focused ? 1 : 0, useNativeDriver: true, speed: 18, bounciness: 8 }).start();
@@ -29,7 +29,7 @@ function TabItem({ focused, title, Icon, onPress }: { focused: boolean; title: s
           ],
         }}
       >
-        <Icon size={23} color={focused ? C.emerald : '#94a39d'} strokeWidth={focused ? 2.6 : 2} />
+        <DuoIcon name={icon} focused={focused} size={24} />
         <Text style={[s.label, focused && s.labelActive]}>{title}</Text>
       </Animated.View>
     </Pressable>
@@ -64,7 +64,7 @@ function AnimatedTabBar({ state, emitter, navigateToTab }: { state: { index: num
               key={route.key}
               focused={state.index === i}
               title={tab.title}
-              Icon={tab.Icon}
+              icon={tab.icon}
               onPress={() => {
                 const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
                 if (state.index !== i && !event.defaultPrevented) navigateToTab(route.key);
@@ -111,6 +111,6 @@ const s = StyleSheet.create({
     backgroundColor: C.mint,
   },
   item: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 4 },
-  label: { fontSize: 11, fontWeight: '700', color: '#94a39d' },
+  label: { fontSize: 11, fontWeight: '700', color: '#A08B72' },
   labelActive: { color: C.emerald },
 });

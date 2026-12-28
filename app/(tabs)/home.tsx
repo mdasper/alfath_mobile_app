@@ -1,15 +1,16 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
-import { Bell, ClipboardList, IndianRupee, LineChart, Video } from 'lucide-react-native';
+import { Bell } from 'lucide-react-native';
+import { IconTile } from '@/src/icons';
 import { Bar, Btn, Card, Chip, HeroGlow, PressScale, ProgressRing, PulseDot, Screen } from '@/src/ui';
-import { courses, student } from '@/src/data';
+import { academy, courses, student } from '@/src/data';
 import { C } from '@/src/theme';
 
 const tiles = [
-  ['Assignments', ClipboardList, '/assignments'],
-  ['Fees', IndianRupee, '/fees'],
-  ['Results', LineChart, '/results'],
-  ['Notices', Bell, '/notices'],
+  ['Assignments', 'assignments', '/assignments'],
+  ['Fees', 'fees', '/fees'],
+  ['Results', 'results', '/results'],
+  ['Notices', 'notices', '/notices'],
 ] as const;
 
 export default function Home() {
@@ -22,7 +23,7 @@ export default function Home() {
           <Text style={s.sub}>{student.className} · {student.board}</Text>
         </View>
         <PressScale style={s.bell} onPress={() => router.push('/notices')} accessibilityLabel="Notices">
-          <Bell color={C.deep} />
+          <Bell color={C.goldDark} fill="rgba(217,150,43,0.4)" />
           <View style={s.badge} />
         </PressScale>
       </View>
@@ -35,8 +36,8 @@ export default function Home() {
               <PulseDot />
               <Chip label="NEXT LIVE CLASS" />
             </View>
-            <Text style={s.heroTitle}>Mathematics · Algebra</Text>
-            <Text style={s.heroSub}>Today, 5:00 PM with Ms. Farhana</Text>
+            <Text style={s.heroTitle}>Maths · Algebra</Text>
+            <Text style={s.heroSub}>Today, 5:00 PM · one-to-one live class (sample)</Text>
           </View>
           <ProgressRing value={78} size={104} label="Maths" />
         </View>
@@ -44,11 +45,9 @@ export default function Home() {
       </Card>
 
       <View style={s.grid}>
-        {tiles.map(([label, Icon, path]) => (
+        {tiles.map(([label, icon, path], i) => (
           <PressScale key={label} style={s.tile} onPress={() => router.push(path as never)} accessibilityLabel={label}>
-            <View style={s.tileIcon}>
-              <Icon color={C.emerald} size={22} />
-            </View>
+            <IconTile name={icon} index={i} size={50} />
             <Text style={s.tileText}>{label}</Text>
           </PressScale>
         ))}
@@ -64,6 +63,12 @@ export default function Home() {
           <Bar value={c.progress} color={c.color} />
         </Card>
       ))}
+      <Card>
+        <Text style={s.bold}>{academy.tagline}</Text>
+        <Text style={s.sub2}>{academy.grades} · {academy.boards.join(' · ')}</Text>
+        <Text style={s.sub2}>Subjects: {academy.subjects.join(', ')}. Languages: {academy.languages.join(', ')}.</Text>
+        <Text style={s.sub2}>Free demo class — WhatsApp {academy.phone}</Text>
+      </Card>
     </Screen>
   );
 }
@@ -79,7 +84,7 @@ const s = StyleSheet.create({
   heroRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   liveRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   heroTitle: { color: C.white, fontSize: 23, fontWeight: '900' },
-  heroSub: { color: '#d1fae5' },
+  heroSub: { color: '#F7E8CC' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   tile: { width: '47%', backgroundColor: C.white, borderRadius: 20, padding: 18, gap: 10, borderWidth: 1, borderColor: C.line },
   tileIcon: { width: 42, height: 42, borderRadius: 14, backgroundColor: C.mint, alignItems: 'center', justifyContent: 'center' },
@@ -88,4 +93,5 @@ const s = StyleSheet.create({
   row: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10 },
   bold: { fontWeight: '800', color: C.ink },
   pct: { fontWeight: '800', color: C.emerald },
+  sub2: { color: C.muted, marginTop: 6, lineHeight: 20 },
 });

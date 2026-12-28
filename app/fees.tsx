@@ -1,38 +1,44 @@
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Linking, StyleSheet, Text, View } from 'react-native';
 import { Btn, Card, Chip, Header, HeroGlow, Screen, SuccessCheck } from '@/src/ui';
+import { academy, programmes } from '@/src/data';
 import { C } from '@/src/theme';
 
 export default function Fees() {
-  const [paid, setPaid] = useState(false);
+  const [enquired, setEnquired] = useState(false);
   return (
     <Screen>
-      <Header title="Fees" sub="Sample fee details" back />
+      <Header title="Fees" sub="Real programme fees from alfathonlinetutorings.in" back />
       <Card style={s.hero}>
         <HeroGlow />
-        {paid ? (
+        {enquired ? (
           <View style={{ gap: 12, alignItems: 'center' }}>
             <SuccessCheck size={72} />
-            <Text style={s.paidTitle}>Fees paid successfully</Text>
-            <Text style={s.heroSub}>December · ₹4,500 · Receipt ready</Text>
+            <Text style={s.paidTitle}>Free demo enquiry ready</Text>
+            <Text style={s.heroSub}>Message Alfath on WhatsApp to confirm your free demo class.</Text>
           </View>
         ) : (
           <>
-            <Chip label="DECEMBER" />
-            <Text style={s.amount}>₹4,500</Text>
-            <Text style={s.heroSub}>Monthly tuition fee · Due 10 Dec</Text>
+            <Chip label="FREE DEMO CLASS" />
+            <Text style={s.amount}>Start free</Text>
+            <Text style={s.heroSub}>{academy.grades} · {academy.boards.join(' · ')}</Text>
           </>
         )}
       </Card>
+      {programmes.map((p) => (
+        <Card key={p.id}>
+          <Text style={s.h}>{p.name}</Text>
+          <Text style={s.sub}>{p.detail}</Text>
+          <Text style={s.price}>{p.price}</Text>
+        </Card>
+      ))}
       <Card>
-        <Text style={s.h}>November</Text>
-        <Text style={s.paid}>Paid · Receipt available</Text>
+        <Text style={s.h}>Grade 4–12 tuition fees</Text>
+        <Text style={s.sub}>Structured, personalised one-to-one tutoring. Fee depends on grade, board and subjects — confirm on WhatsApp.</Text>
       </Card>
-      <Card>
-        <Text style={s.h}>October</Text>
-        <Text style={s.paid}>Paid · Receipt available</Text>
-      </Card>
-      {!paid ? <Btn label="Pay Fees" gold onPress={() => setPaid(true)} /> : null}
+      <Btn label="Book Free Demo on WhatsApp" gold onPress={() => { setEnquired(true); Linking.openURL(academy.whatsappHref); }} />
+      <Btn label={`Call ${academy.phone}`} onPress={() => Linking.openURL(academy.phoneHref)} />
+      <Btn label={academy.email} onPress={() => Linking.openURL(academy.emailHref)} />
     </Screen>
   );
 }
@@ -41,7 +47,8 @@ const s = StyleSheet.create({
   hero: { backgroundColor: C.deep, gap: 10 },
   amount: { color: C.white, fontSize: 40, fontWeight: '900' },
   paidTitle: { color: C.white, fontSize: 21, fontWeight: '900', textAlign: 'center' },
-  heroSub: { color: '#d1fae5', textAlign: 'center' },
-  h: { fontWeight: '900', color: C.ink },
-  paid: { color: C.emerald, marginTop: 5, fontWeight: '700' },
+  heroSub: { color: '#F7E8CC', textAlign: 'center', lineHeight: 21 },
+  h: { fontWeight: '900', color: C.ink, fontSize: 17 },
+  sub: { color: C.muted, marginTop: 5, lineHeight: 20 },
+  price: { color: C.emerald, marginTop: 8, fontWeight: '900', fontSize: 18 },
 });

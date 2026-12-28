@@ -114,7 +114,7 @@ export function ProgressRing({ value, size = 118, stroke = 11, color = C.gold, l
 }
 
 /** Live pulse: expanding soft rings around a dot. */
-export function PulseDot({ color = '#22c55e', size = 12 }: { color?: string; size?: number }) {
+export function PulseDot({ color = '#D9962B', size = 12 }: { color?: string; size?: number }) {
   const v = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     const loop = Animated.loop(
@@ -170,7 +170,7 @@ export function HeroGlow() {
             width: 190,
             height: 190,
             borderRadius: 95,
-            backgroundColor: 'rgba(245,158,11,0.16)',
+            backgroundColor: 'rgba(217,150,43,0.22)',
             top: -80,
             right: -50,
             transform: [
@@ -188,7 +188,7 @@ export function HeroGlow() {
             width: 150,
             height: 150,
             borderRadius: 75,
-            backgroundColor: 'rgba(52,211,153,0.14)',
+            backgroundColor: 'rgba(242,192,99,0.16)',
             bottom: -70,
             left: -40,
             transform: [
@@ -215,7 +215,7 @@ export function Skeleton({ height = 92, radius = 22 }: { height?: number; radius
     loop.start();
     return () => loop.stop();
   }, [v]);
-  return <Animated.View style={{ height, borderRadius: radius, backgroundColor: '#e3ede7', opacity: v }} />;
+  return <Animated.View style={{ height, borderRadius: radius, backgroundColor: '#EFE0C4', opacity: v }} />;
 }
 
 /** Success check that springs in — fees paid, homework submitted, class joined. */
@@ -261,9 +261,9 @@ export function PopIn({ children, delay = 0 }: { children: React.ReactNode; dela
 }
 
 const s = StyleSheet.create({
-  bar: { height: 8, borderRadius: 8, backgroundColor: '#e7eeea', overflow: 'hidden' },
+  bar: { height: 8, borderRadius: 8, backgroundColor: '#F1E4CC', overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 8 },
   ringValue: { color: C.white, fontSize: 30, fontWeight: '900' },
-  ringLabel: { color: '#d1fae5', fontSize: 12, fontWeight: '700', marginTop: 2 },
+  ringLabel: { color: '#F7E8CC', fontSize: 12, fontWeight: '700', marginTop: 2 },
   orb: { position: 'absolute' },
 });

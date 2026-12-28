@@ -27,7 +27,7 @@ export default function Results() {
 
 const s = StyleSheet.create({
   hero: { backgroundColor: C.deep, alignItems: 'center', gap: 12, paddingVertical: 26 },
-  heroSub: { color: '#d1fae5', fontWeight: '700' },
+  heroSub: { color: '#F7E8CC', fontWeight: '700' },
   row: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10 },
   h: { fontWeight: '800', color: C.ink },
   pct: { fontWeight: '900', color: C.emerald },

@@ -1,13 +1,15 @@
 {
   "expo": {
-    "name": "Alfath Online Academy",
+    "name": "Alfath Online Tutoring",
     "slug": "alfath-mobile-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "scheme": "alfath",
     "userInterfaceStyle": "light",
     "splash": {
-      "backgroundColor": "#064e3b"
+      "image": "./assets/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFF9EF"
     },
     "ios": {
       "supportsTablet": true,
@@ -16,7 +18,8 @@
     "android": {
       "package": "com.alfath.onlineacademy",
       "adaptiveIcon": {
-        "backgroundColor": "#064e3b"
+        "foregroundImage": "./assets/logo.png",
+        "backgroundColor": "#FFF9EF"
       }
     },
     "web": {
@@ -27,6 +30,7 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "icon": "./assets/logo.png"
   }
 }
